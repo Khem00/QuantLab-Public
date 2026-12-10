@@ -1,0 +1,66 @@
+{
+  "annualization": {
+    "cagr": "365 / actual elapsed calendar days",
+    "sharpe": "mean daily return / sample standard deviation * sqrt(365); risk-free rate assumed zero",
+    "volatility": "sample standard deviation of daily returns * sqrt(365)"
+  },
+  "audit_id": "BTC-001-CORRECTED-OOS-2026-12-06",
+  "benchmark": "Fully invested BTC Buy & Hold (fractional BTC)",
+  "btc_entry_close": 16796.953125,
+  "btc_final_close": 62640.01953125,
+  "btc_quantity": 5.953460681578226,
+  "dataset": "BTC_history.csv",
+  "difference_sma_minus_buy_hold": {
+    "annualized_return_cagr_actual_days": -0.3453092735218961,
+    "max_drawdown": 0.308475006496738,
+    "sharpe_ratio_annualized_sqrt_365_rf_0": -0.3794523991304838,
+    "total_return": -2.3079297931008895,
+    "volatility_annualized_sqrt_365": -0.2908007588494883
+  },
+  "entry_convention": "Invest all initial capital at the OOS boundary day's BTC close; fractional BTC is permitted; no fees or slippage.",
+  "fully_invested_buy_hold_metrics": {
+    "annualized_return_cagr_actual_days": 0.44956558065560004,
+    "daily_return_observations": 1294,
+    "elapsed_calendar_days": 1294,
+    "final_equity": 372924.89337258897,
+    "initial_equity": 100000.0,
+    "max_drawdown": -0.5305998300134691,
+    "observations": 1295,
+    "sharpe_ratio_annualized_sqrt_365_rf_0": 1.024987958777993,
+    "total_return": 2.7292489337258896,
+    "volatility_annualized_sqrt_365": 0.4689009522213861
+  },
+  "initial_capital": 100000.0,
+  "legacy_result_note": "The September 2026 report's benchmark used position_size=1.0 BTC against $100,000 initial capital, rather than investing the full capital. Its reported metrics were also taken from the full warm-up-inclusive engine curve, while the saved evaluation curve was OOS-only. The legacy figures are not directly comparable to this corrected fully invested OOS benchmark.",
+  "limitations": [
+    "This audit validates the local BTC file's structure and consistency with the supplied expected endpoint prices; it does not independently authenticate the upstream data provider.",
+    "The SMA equity curve is reused from the original OOS run and its strategy execution is not rerun by this audit script.",
+    "No fees, slippage, spread, funding, custody costs, or taxes are modeled.",
+    "The benchmark assumes fractional BTC and execution at the OOS boundary close."
+  ],
+  "oos_end": "2026-07-09",
+  "oos_start": "2022-12-23",
+  "runtime": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.15 | packaged by Anaconda, Inc. | (main, Jun 11 2026, 15:12:53) [MSC v.1942 64 bit (AMD64)]"
+  },
+  "sma_metrics": {
+    "annualized_return_cagr_actual_days": 0.10425630713370393,
+    "daily_return_observations": 1294,
+    "elapsed_calendar_days": 1294,
+    "final_equity": 142131.9140625,
+    "initial_equity": 100000.0,
+    "max_drawdown": -0.22212482351673113,
+    "observations": 1295,
+    "sharpe_ratio_annualized_sqrt_365_rf_0": 0.6455355596475093,
+    "total_return": 0.4213191406250001,
+    "volatility_annualized_sqrt_365": 0.17810019337189778
+  },
+  "source_sha256": {
+    "BTC_history.csv": "2654bd2c015657927cb8b3422f6839c7e79c6040269ec0217b64ddd3bc2110c5",
+    "sma_cross_oos_equity_curve.csv": "dcc0739f7c325c5516f8391650feef65c7c8f005db824fc4c1ce5e10e8d2758d"
+  },
+  "strategy": "SMA20/SMA50 crossover (existing OOS equity curve)"
+}

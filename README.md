@@ -72,36 +72,63 @@ Validation can include:
 
 ## BTC #001 — Reproducible Strategy Validation
 
-[`research/btc-001/`](research/btc-001/) contains a complete public research
-example.
+[`research/btc-001/`](research/btc-001/) contains a public research example
+and a versioned correction to its original September 2026 benchmark comparison.
 
-The study evaluates a frozen **BTC SMA20/SMA50 crossover** against
-buy-and-hold using chronological out-of-sample validation.
+The study evaluates a frozen **BTC SMA20/SMA50 crossover** against passive
+BTC buy-and-hold using chronological out-of-sample validation.
 
 The OOS period runs from **2022-12-23 to 2026-07-09**.
 
-### Headline result
+### Corrected headline result
 
-| Metric | SMA20/SMA50 | Buy & Hold |
+The original September comparison used a one-BTC benchmark position against
+$100,000 initial capital. That was not a fully invested buy-and-hold benchmark
+and was not directly comparable to the strategy portfolio.
+
+The corrected comparison invests the same $100,000 initial capital in BTC at
+the OOS boundary and recalculates both portfolios' metrics from their OOS-only
+equity curves.
+
+| Metric | SMA20/SMA50 | Fully invested BTC Buy & Hold |
 |---|---:|---:|
-| Total return | 42.13% | 45.79% |
-| Sharpe ratio | 0.5263 | 0.5124 |
-| Maximum drawdown | -22.21% | -31.84% |
-| Volatility | 14.52% | 16.43% |
+| Total return | 42.13% | 272.92% |
+| CAGR | 10.43% | 44.96% |
+| Sharpe ratio | 0.6455 | 1.0250 |
+| Maximum drawdown | -22.21% | -53.06% |
+| Volatility | 17.81% | 46.89% |
 
-The strategy therefore **did not demonstrate superior cumulative returns**.
+The fully invested Buy & Hold benchmark enters at the 2022-12-23 OOS boundary close. The SMA20/SMA50 strategy starts the OOS period in cash and first enters long on 2022-12-26 under the one-bar execution convention. The portfolios therefore have different initial market exposure and capital deployment.
 
-It did, however, show lower historical maximum drawdown and volatility over
-the OOS period.
+The SMA20/SMA50 portfolio holds a fixed one-BTC position when long and remains in cash when flat; it does not continuously deploy the full $100,000. It was invested on 744 of 1,295 OOS observations (57.45%) and flat on 551 (42.55%), completing 17 entry–exit cycles and ending flat. The fully invested benchmark instead holds approximately 5.95346 BTC. Lower historical volatility and drawdown therefore reflect different capital deployment and market exposure; they do not establish risk superiority at equal exposure or capital utilization.
 
-The resulting interpretation is:
+The corrected evidence indicates that the SMA strategy had lower historical
+volatility and maximum drawdown, but substantially lower cumulative return
+and Sharpe ratio than fully invested BTC buy-and-hold.
 
-> **CAUTION — the evidence is more consistent with exposure management and
-> historical risk reduction than with demonstrated return alpha.**
+**Interpretation: historical exposure and drawdown management, not demonstrated
+return alpha or benchmark outperformance.**
 
-The study deliberately avoids claiming profitability, persistent alpha,
-future performance, or cross-asset robustness.
+The corrected calculations use 365 periods per year for BTC volatility and
+Sharpe, and CAGR based on 365 days divided by actual elapsed calendar days.
+The risk-free rate for Sharpe is zero.
 
+### Correction and evidence
+
+The dated correction, machine-readable comparison, equity curves and SHA-256
+checksums are available in
+[`research/btc-001/evidence/corrections/2026-12-06/`](research/btc-001/evidence/corrections/2026-12-06/).
+
+The original September evidence is preserved as a historical record. Its
+benchmark comparison and reported metrics are superseded by this correction.
+
+**Data provenance limitation:** the local BTC dataset's structure and expected
+endpoints were checked, but its upstream data provider has not been
+independently authenticated.
+
+This remains historical research, not investment advice. It does not establish
+future performance, live execution performance, cross-asset robustness or
+complete real-world trading costs.
 ## Reproducible Evidence
 
 The BTC #001 evidence directory contains:
